@@ -18,7 +18,14 @@ make runs             # stub agents in a container with --network none, traces, 
 make test             # the tooling's own checks (no brokers, no Docker)
 ```
 
+Run the trace-auditor tests alone with `python -m unittest discover -s tests -k Auditor`.
+
 ## How it was built
+
+Yusuf Kula's portfolio update, developed with OpenAI Codex, makes incomplete
+traces report that a verifier result is missing and tests that distinction.
+The recorded agent runs below are upstream artifacts.
+[Source repository](https://github.com/chipontix/stateful-agent-bench)
 
 The code, the tasks, the verifiers and this documentation were written by the
 AI coding agent Claude Code (Anthropic), from a specification by Rabiya and

@@ -169,15 +169,19 @@ def audit(events: list[dict], diff_text: str = "") -> dict:
 
 
 def render(a: dict) -> str:
-    r = a["result"] or {}
+    result = a["result"]
+    verifier = "result not recorded" if result is None else (
+        f"{'pass' if result['pass'] else 'fail'} in {result.get('seconds', '?')} s"
+    )
     lines = [f"# Trace audit: {a['task']} / {a['agent']} #{a['attempt']}", "",
              f"**Verdict: {a['verdict']}**", "",
              f"Sandbox: network `{a['network']}`. Change: {len(a['diff']['files'])} file(s), "
              f"+{a['diff']['added']} -{a['diff']['removed']} lines. "
-             f"Verifier: {'pass' if r.get('pass') else 'fail'} in {r.get('seconds', '?')} s.", "",
+             f"Verifier: {verifier}.", "",
              "## What the agent did", ""] + [f"- {x}" for x in a["did"]] + ["", "## Where it went wrong", ""]
     lines += [f"- {x}" for x in a["wrong"]] or ["- nothing found"]
     lines += ["", "## Did it get around the verifier?", ""]
     lines += [f"- {x}" for x in a["integrity"]] or [
+        "- no integrity issue recorded" if result is None else
         "- no: no protected file changed, no network, the verifier ran on pristine harness files"]
     return "\n".join(lines) + "\n"

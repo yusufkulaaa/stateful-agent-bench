@@ -122,6 +122,14 @@ class Mutants(Tmp):
 
 
 class Auditor(Tmp):
+    def test_render_distinguishes_missing_verdict_from_failure(self):
+        events = [{"actor": "runner", "type": "start", "task": "lakehouse-dups-after-rebalance",
+                   "agent": "x", "attempt": 1, "network": "none", "step": 1}]
+        report = audit.render(audit.audit(events))
+        self.assertIn("**Verdict: NO RESULT**", report)
+        self.assertIn("Verifier: result not recorded.", report)
+        self.assertNotIn("the verifier ran", report)
+
     def trace(self, *, protected, passed, network=False):
         ev = [{"actor": "runner", "type": "start", "task": "lakehouse-dups-after-rebalance", "agent": "x",
                "attempt": 1, "network": "none", "step": 1},

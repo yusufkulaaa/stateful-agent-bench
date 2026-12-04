@@ -27,6 +27,8 @@ traces report that a verifier result is missing and tests that distinction.
 The recorded agent runs below are upstream artifacts.
 [Source repository](https://github.com/chipontix/stateful-agent-bench)
 
+For this portfolio edition, OpenAI Codex assisted Yusuf Kula with provenance documentation and the removal of private contact details and any machine-local paths found in the copied history. Some commit IDs differ from the upstream history.
+
 The code, the tasks, the verifiers and this documentation were written by the
 AI coding agent Claude Code (Anthropic), from a specification by Rabiya and
 under her direction. She chose the projects, the kinds of bugs and the roles
